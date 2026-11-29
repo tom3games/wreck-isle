@@ -15,7 +15,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 #loading .lb i{display:block;height:100%;background:var(--hz);transform:scaleX(0);transform-origin:left;transition:transform .4s}
 
 /* タイトル: 左下に大きな題、右に遊び方。スマホ縦は上下に積む */
-#title{position:fixed;inset:0;height:100svh;display:grid;grid-template-columns:1fr minmax(280px,380px);align-items:end;padding:6vh 6vw;gap:32px;z-index:20;background:linear-gradient(90deg,rgba(8,10,12,0) 30%,rgba(8,10,12,.66));transition:opacity .5s;overflow:hidden}
+#title{position:fixed;inset:0;display:grid;grid-template-columns:1fr minmax(280px,380px);align-items:end;padding:6vh 6vw;gap:32px;z-index:20;background:linear-gradient(90deg,rgba(8,10,12,0) 30%,rgba(8,10,12,.66));transition:opacity .5s;overflow:hidden}
 #title.gone{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
 #title h1{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(76px,12vw,176px);line-height:.8;letter-spacing:.01em;text-shadow:0 4px 30px rgba(0,0,0,.45)}
 .tape{display:inline-block;margin-top:18px;padding:7px 16px 7px 14px;font-weight:900;font-size:clamp(15px,1.7vw,21px);letter-spacing:.08em;color:#171715;background:repeating-linear-gradient(-45deg,var(--hz) 0 18px,#1b1b19 18px 26px);transform:rotate(-1.5deg)}
