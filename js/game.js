@@ -1,22 +1,22 @@
 // FUSE ISLE 試作1: 漁港の一角。自分＋CPU 3人。手投げ・煙・粘着、投げ返し、誘爆の連鎖、吹き飛ばし
 import * as THREE from 'three'
-import { World, moveBody, moveBall, raycast } from './collide.js?v=mwuunvpt'
-import { lakeD } from './bigmap.js?v=mwuunvpt'
-import { Level } from './level.js?v=mwuunvpt'
-import { buildProps } from './props.js?v=mwuunvpt'
-import { makeRenderer, makeSky, makeSun, makeSea, makePost } from './render.js?v=mwuunvpt'
-import { loadChars, Char, LOOKS, setCharView } from './chars.js?v=mwuunvpt'
-import { Keys, KeyPanel } from './keys.js?v=mwuunvpt'
-import { FX, FXTEX } from './fx.js?v=mwuunvpt'
-import { BOMB, TYPES, GRAV, bombMesh, itemMesh, mineLook } from './bombs.js?v=mwuunvpt'
-import { Nav, Bot, X0 as NAV_X0, Z0 as NAV_Z0, C as NAV_C } from './bots.js?v=mwuunvpt'
-import { riverEdge } from './southmap.js?v=mwuunvpt'
-import { Minimap } from './minimap.js?v=mwuunvpt'
-import { Vehicle, VEH } from './vehicle.js?v=mwuunvpt'
-import { Online } from './online.js?v=mwuunvpt'
-import { dropMethods, AIR_MODE } from './drop.js?v=mwuunvpt'
-import { DROP, pickPath, loadPlane } from './plane.js?v=mwuunvpt'
-import { buildRails } from './rails.js?v=mwuunvpt'
+import { World, moveBody, moveBall, raycast } from './collide.js?v=mwuunvpu'
+import { lakeD } from './bigmap.js?v=mwuunvpu'
+import { Level } from './level.js?v=mwuunvpu'
+import { buildProps } from './props.js?v=mwuunvpu'
+import { makeRenderer, makeSky, makeSun, makeSea, makePost } from './render.js?v=mwuunvpu'
+import { loadChars, Char, LOOKS, setCharView } from './chars.js?v=mwuunvpu'
+import { Keys, KeyPanel } from './keys.js?v=mwuunvpu'
+import { FX, FXTEX } from './fx.js?v=mwuunvpu'
+import { BOMB, TYPES, GRAV, bombMesh, itemMesh, mineLook } from './bombs.js?v=mwuunvpu'
+import { Nav, Bot, X0 as NAV_X0, Z0 as NAV_Z0, C as NAV_C } from './bots.js?v=mwuunvpu'
+import { riverEdge } from './southmap.js?v=mwuunvpu'
+import { Minimap } from './minimap.js?v=mwuunvpu'
+import { Vehicle, VEH } from './vehicle.js?v=mwuunvpu'
+import { Online } from './online.js?v=mwuunvpu'
+import { dropMethods, AIR_MODE } from './drop.js?v=mwuunvpu'
+import { DROP, pickPath, loadPlane } from './plane.js?v=mwuunvpu'
+import { buildRails } from './rails.js?v=mwuunvpu'
 
 const Q = Object.fromEntries(new URLSearchParams(location.search))
 const $ = s => document.querySelector(s)
@@ -172,7 +172,7 @@ class Game {
       this.addItem(x, y, z, kind)
     }
     this.makeZoneMesh()
-    $('#result')?.classList.remove('show'); this.resultShown = false
+    $('#result')?.classList.remove('show'); this.resultShown = false; { const h = $('#hud'); if (h) h.style.visibility = '' }
     for (const V of this.vehs || []) V.reset()
     if (this.vehs && Snd && this.audioOn) Snd.loop('engine', null)
   }
@@ -700,7 +700,7 @@ class Game {
     $('#kbtn')?.addEventListener('click', () => this.keyPanel.open())
     // 試合中にマウスを外したら（Esc）右上に「キー設定」を出す
     document.addEventListener('pointerlockchange', () => $('#kbtn')?.classList.toggle('on', document.pointerLockElement !== cv && this.mode === 'play'))
-    $('#again')?.addEventListener('click', () => { if (this.online) { this.online.again(); return } this.newMatch(); this.lock() })
+    $('#bAgain')?.addEventListener('click', () => { if (this.online) { this.online.again(); return } this.newMatch(); this.lock() })
   }
   // 画面のキー表示を設定に合わせる（data-k に動作の名前。data-k="move" は前後左右）
   keyLabels() {
@@ -1002,7 +1002,7 @@ class Game {
     r.querySelector('.rank').textContent = this.winner === f ? '最後のひとり' : `${rank}位`
     r.querySelector('.sub').textContent = this.winner === f ? 'NO GUNS. ONE LEFT.' : (this.winner ? `勝ったのは ${this.winner.name}` : '')
     r.querySelector('.st').innerHTML = `<div><b>${f.kills}</b><span>倒した</span></div><div><b>${f.backs}</b><span>投げ返し</span></div><div><b>${this.stats.chainMax || 0}</b><span>最大の連鎖</span></div>`
-    r.classList.add('show')
+    r.classList.add('show'); { const h = $('#hud'); if (h) h.style.visibility = 'hidden' }
     document.exitPointerLock?.()
   }
 }

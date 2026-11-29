@@ -1,26 +1,26 @@
 // WRECK ISLE: 軽トラでぶつかり合って壊し合う。爆発したら負け、最後の1台が勝ち（FUSE ISLE の島と爆発を流用）
 import * as THREE from 'three'
-import { L as tr, EN, NAME, applyPage } from './i18n.js?v=mwuunvpt'
-import { World, raycast, roofAt } from './collide.js?v=mwuunvpt'
-import { Level } from './level.js?v=mwuunvpt'
-import { buildProps } from './props.js?v=mwuunvpt'
-import { makeRenderer, makeSky, makeSun, makeSea, makePost } from './render.js?v=mwuunvpt'
-import { FX } from './fx.js?v=mwuunvpt'
-import { buildRails } from './rails.js?v=mwuunvpt'
-import { Car, Debris, stageOf, CAR, PAINT, SPARE } from './car.js?v=mwuunvpt'
-import { preloadVehicles, VT } from './vehicles.js?v=mwuunvpt'
-import { Person, peopleMethods, FOOT } from './people.js?v=mwuunvpt'
-import { loadChars, setCharView } from './chars.js?v=mwuunvpt'
-import { dropMethods } from './wdrop.js?v=mwuunvpt'
-import { raidMethods } from './raid.js?v=mwuunvpt'
-import { DROP, pickPath, loadPlane, makeChute } from './plane.js?v=mwuunvpt'
-import { bombMesh } from './bombs.js?v=mwuunvpt'
-import { Minimap } from './minimap.js?v=mwuunvpt'
+import { L as tr, EN, NAME, applyPage } from './i18n.js?v=mwuunvpu'
+import { World, raycast, roofAt } from './collide.js?v=mwuunvpu'
+import { Level } from './level.js?v=mwuunvpu'
+import { buildProps } from './props.js?v=mwuunvpu'
+import { makeRenderer, makeSky, makeSun, makeSea, makePost } from './render.js?v=mwuunvpu'
+import { FX } from './fx.js?v=mwuunvpu'
+import { buildRails } from './rails.js?v=mwuunvpu'
+import { Car, Debris, stageOf, CAR, PAINT, SPARE } from './car.js?v=mwuunvpu'
+import { preloadVehicles, VT } from './vehicles.js?v=mwuunvpu'
+import { Person, peopleMethods, FOOT } from './people.js?v=mwuunvpu'
+import { loadChars, setCharView } from './chars.js?v=mwuunvpu'
+import { dropMethods } from './wdrop.js?v=mwuunvpu'
+import { raidMethods } from './raid.js?v=mwuunvpu'
+import { DROP, pickPath, loadPlane, makeChute } from './plane.js?v=mwuunvpu'
+import { bombMesh } from './bombs.js?v=mwuunvpu'
+import { Minimap } from './minimap.js?v=mwuunvpu'
 import { ShaderPass } from '../vendor/jsm/postprocessing/ShaderPass.js'
-import { DriveGrid } from './drive.js?v=mwuunvpt'
-import { Driver } from './cpu.js?v=mwuunvpt'
-import { Nav } from './bots.js?v=mwuunvpt'
-import { itemMethods, ITEMS, ITEMS_EN, ICON, ROLL_T, KINDS } from './items.js?v=mwuunvpt'
+import { DriveGrid } from './drive.js?v=mwuunvpu'
+import { Driver } from './cpu.js?v=mwuunvpu'
+import { Nav } from './bots.js?v=mwuunvpu'
+import { itemMethods, ITEMS, ITEMS_EN, ICON, ROLL_T, KINDS } from './items.js?v=mwuunvpu'
 
 const Q = Object.fromEntries(new URLSearchParams(location.search))
 const $ = s => document.querySelector(s)
@@ -240,7 +240,7 @@ class Game {
     this.resetRaid()
     this.camYaw = Math.atan2(this.path.dx, this.path.dz); this.camReady = false
     this.countT = -1
-    $('#result')?.classList.remove('show')
+    $('#result')?.classList.remove('show'); { const h = $('#hud'); if (h) h.style.visibility = '' }
     this.hudCache = {}
   }
   get player() { return this.me ? this.me.car : null }
@@ -792,7 +792,7 @@ class Game {
     const lup = e => { if (e.pointerId === lid) lid = null }
     addEventListener('pointerup', lup); addEventListener('pointercancel', lup)
     $('#start').addEventListener('click', () => this.begin())
-    $('#again').addEventListener('click', () => this.again())
+    $('#bAgain').addEventListener('click', () => this.again())
     // 画面のボタン: 左右は押している間・ギア（前進/後退）はスイッチ・アイテムは押した時
     const hold = (el, k) => {
       const on = e => { e.preventDefault(); this.touch[k] = true; el.classList.add('on') }, off = e => { e.preventDefault(); this.touch[k] = false; el.classList.remove('on') }
@@ -872,7 +872,7 @@ class Game {
     r.querySelector('.rank').textContent = this.winner === P ? tr('最後のひとり', 'LAST ONE STANDING') : tr(`${rank}位`, `#${rank}`)
     r.querySelector('.sub').textContent = this.winner === P ? tr(`${P.kills}人を倒した`, `${P.kills} ${P.kills === 1 ? 'kill' : 'kills'}`) : P.killedBy ? tr(`${P.killedBy.name}に${P.how === 'ram' ? 'はねられた' : '車ごと爆破された'}`, `${P.how === 'ram' ? 'Run over' : 'Blown up'} by ${P.killedBy.name}`) : (how[P.how] || '')
     r.querySelector('.st').textContent = this.winner === P ? '' : this.winner ? tr(`勝ったのは ${this.winner.name}`, `Winner: ${this.winner.name}`) : tr(`倒した ${P.kills}人`, `Kills: ${P.kills}`)
-    r.classList.add('show')
+    r.classList.add('show'); { const h = $('#hud'); if (h) h.style.visibility = 'hidden' }
   }
 }
 Object.assign(Game.prototype, itemMethods, peopleMethods, dropMethods, raidMethods)

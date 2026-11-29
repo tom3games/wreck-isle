@@ -16,7 +16,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 
 /* タイトル: 左下に大きな題、右に遊び方。スマホ縦は上下に積む */
 #title{position:fixed;inset:0;height:100svh;display:grid;grid-template-columns:1fr minmax(280px,380px);align-items:end;padding:6vh 6vw;gap:32px;z-index:20;background:linear-gradient(90deg,rgba(8,10,12,0) 30%,rgba(8,10,12,.66));transition:opacity .5s;overflow:hidden}
-#title.gone{opacity:0;pointer-events:none}
+#title.gone{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
 #title h1{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(76px,12vw,176px);line-height:.8;letter-spacing:.01em;text-shadow:0 4px 30px rgba(0,0,0,.45)}
 .tape{display:inline-block;margin-top:18px;padding:7px 16px 7px 14px;font-weight:900;font-size:clamp(15px,1.7vw,21px);letter-spacing:.08em;color:#171715;background:repeating-linear-gradient(-45deg,var(--hz) 0 18px,#1b1b19 18px 26px);transform:rotate(-1.5deg)}
 .tape span{background:var(--hz);padding:2px 8px;box-decoration-break:clone}
@@ -81,14 +81,14 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
   #feed{top:calc(96px + env(safe-area-inset-top));font-size:11px;max-width:52vw}
 }
 
-#result{position:fixed;inset:0;display:grid;place-items:center;background:rgba(8,10,12,.5);opacity:0;pointer-events:none;transition:opacity .4s;z-index:30}
+#result{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(8,10,12,.5);opacity:0;pointer-events:none;transition:opacity .4s;z-index:30}
 #result.show{opacity:1;pointer-events:auto}
 #result .card{text-align:center;padding:0 24px}
 #result .rank{font-family:"Barlow Condensed","Zen Kaku Gothic New",sans-serif;font-weight:800;font-size:clamp(56px,11vw,120px);line-height:1;text-shadow:0 4px 24px rgba(0,0,0,.5)}
 #result .sub{margin-top:14px;font-size:17px;font-weight:700}
 #result .st{margin-top:6px;font-size:14px;color:var(--dim)}
-#again{margin-top:30px;font-weight:900;font-size:18px;letter-spacing:.24em;padding:14px 44px 14px 48px;border:0;background:var(--hz);color:#171715;cursor:pointer;box-shadow:0 4px 0 #8a6a10}
-#again:active{transform:translateY(3px);box-shadow:0 1px 0 #8a6a10}
+#bAgain{margin-top:30px;font-weight:900;font-size:18px;letter-spacing:.24em;padding:14px 44px 14px 48px;border:0;background:var(--hz);color:#171715;cursor:pointer;box-shadow:0 4px 0 #8a6a10}
+#bAgain:active{transform:translateY(3px);box-shadow:0 1px 0 #8a6a10}
 
 #fuel{position:absolute;top:calc(68px + env(safe-area-inset-top));right:14px;width:46px;height:31px;overflow:visible;--a:60deg}
 #fuel .arc{fill:none;stroke:rgba(244,239,230,.75);stroke-width:3}
