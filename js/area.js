@@ -1,16 +1,16 @@
 // 港のまわりのエリア: 南の森と丘（灯台・展望台）、西の集落（商店・番屋・斜路・神社）
 // 地面の高さ terrainH は当たり（collide.js）と見た目の両方で使う
 import * as THREE from 'three'
-import { L as tr } from './i18n.js?v=mwuunvpu'
-import { mat } from './level.js?v=mwuunvpu'
-import { cedarGeo, broadGeo, leafTex, fishingBoat } from './props.js?v=mwuunvpu'
-import { buildQuarry } from './quarry.js?v=mwuunvpu'
-import { colFromMesh } from './colmesh.js?v=mwuunvpu'
-import { southMod, southTex, Z_END, PASS_X } from './southmap.js?v=mwuunvpu'
-import { landH, landTex, sandbarH } from './bigmap.js?v=mwuunvpu'
-import { buildSouth, house2 } from './south.js?v=mwuunvpu'
-import { buildMainland } from './mainland.js?v=mwuunvpu'
-import { stdInfo } from './dress.js?v=mwuunvpu'
+import { L as tr } from './i18n.js?v=x1'
+import { mat } from './level.js?v=x1'
+import { cedarGeo, broadGeo, leafTex, fishingBoat } from './props.js?v=x1'
+import { buildQuarry } from './quarry.js?v=x1'
+import { colFromMesh } from './colmesh.js?v=x1'
+import { southMod, southTex, Z_END, PASS_X } from './southmap.js?v=x1'
+import { landH, landTex, sandbarH } from './bigmap.js?v=x1'
+import { buildSouth, house2 } from './south.js?v=x1'
+import { buildMainland } from './mainland.js?v=x1'
+import { stdInfo } from './dress.js?v=x1'
 
 const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
 function bump(x, z) { return Math.sin(x * 0.11 + z * 0.07) * 0.5 + Math.sin(x * 0.043 - z * 0.12) * 0.7 + Math.sin(x * 0.21 + z * 0.19) * 0.15 }

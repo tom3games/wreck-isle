@@ -1,26 +1,26 @@
 // WRECK ISLE: 軽トラでぶつかり合って壊し合う。爆発したら負け、最後の1台が勝ち（FUSE ISLE の島と爆発を流用）
 import * as THREE from 'three'
-import { L as tr, EN, NAME, applyPage } from './i18n.js?v=mwuunvpu'
-import { World, raycast, roofAt } from './collide.js?v=mwuunvpu'
-import { Level } from './level.js?v=mwuunvpu'
-import { buildProps } from './props.js?v=mwuunvpu'
-import { makeRenderer, makeSky, makeSun, makeSea, makePost } from './render.js?v=mwuunvpu'
-import { FX } from './fx.js?v=mwuunvpu'
-import { buildRails } from './rails.js?v=mwuunvpu'
-import { Car, Debris, stageOf, CAR, PAINT, SPARE } from './car.js?v=mwuunvpu'
-import { preloadVehicles, VT } from './vehicles.js?v=mwuunvpu'
-import { Person, peopleMethods, FOOT } from './people.js?v=mwuunvpu'
-import { loadChars, setCharView } from './chars.js?v=mwuunvpu'
-import { dropMethods } from './wdrop.js?v=mwuunvpu'
-import { raidMethods } from './raid.js?v=mwuunvpu'
-import { DROP, pickPath, loadPlane, makeChute } from './plane.js?v=mwuunvpu'
-import { bombMesh } from './bombs.js?v=mwuunvpu'
-import { Minimap } from './minimap.js?v=mwuunvpu'
+import { L as tr, EN, NAME, applyPage } from './i18n.js?v=x1'
+import { World, raycast, roofAt } from './collide.js?v=x1'
+import { Level } from './level.js?v=x1'
+import { buildProps } from './props.js?v=x1'
+import { makeRenderer, makeSky, makeSun, makeSea, makePost } from './render.js?v=x1'
+import { FX } from './fx.js?v=x1'
+import { buildRails } from './rails.js?v=x1'
+import { Car, Debris, stageOf, CAR, PAINT, SPARE } from './car.js?v=x1'
+import { preloadVehicles, VT } from './vehicles.js?v=x1'
+import { Person, peopleMethods, FOOT } from './people.js?v=x1'
+import { loadChars, setCharView } from './chars.js?v=x1'
+import { dropMethods } from './wdrop.js?v=x1'
+import { raidMethods } from './raid.js?v=x1'
+import { DROP, pickPath, loadPlane, makeChute } from './plane.js?v=x1'
+import { bombMesh } from './bombs.js?v=x1'
+import { Minimap } from './minimap.js?v=x1'
 import { ShaderPass } from '../vendor/jsm/postprocessing/ShaderPass.js'
-import { DriveGrid } from './drive.js?v=mwuunvpu'
-import { Driver } from './cpu.js?v=mwuunvpu'
-import { Nav } from './bots.js?v=mwuunvpu'
-import { itemMethods, ITEMS, ITEMS_EN, ICON, ROLL_T, KINDS } from './items.js?v=mwuunvpu'
+import { DriveGrid } from './drive.js?v=x1'
+import { Driver } from './cpu.js?v=x1'
+import { Nav } from './bots.js?v=x1'
+import { itemMethods, ITEMS, ITEMS_EN, ICON, ROLL_T, KINDS } from './items.js?v=x1'
 
 const Q = Object.fromEntries(new URLSearchParams(location.search))
 const $ = s => document.querySelector(s)
@@ -872,6 +872,8 @@ class Game {
     r.querySelector('.rank').textContent = this.winner === P ? tr('最後のひとり', 'LAST ONE STANDING') : tr(`${rank}位`, `#${rank}`)
     r.querySelector('.sub').textContent = this.winner === P ? tr(`${P.kills}人を倒した`, `${P.kills} ${P.kills === 1 ? 'kill' : 'kills'}`) : P.killedBy ? tr(`${P.killedBy.name}に${P.how === 'ram' ? 'はねられた' : '車ごと爆破された'}`, `${P.how === 'ram' ? 'Run over' : 'Blown up'} by ${P.killedBy.name}`) : (how[P.how] || '')
     r.querySelector('.st').textContent = this.winner === P ? '' : this.winner ? tr(`勝ったのは ${this.winner.name}`, `Winner: ${this.winner.name}`) : tr(`倒した ${P.kills}人`, `Kills: ${P.kills}`)
+    { const url = 'https://tom3games.com/play/wreck-isle/'; const rk = this.winner === P ? tr('最後のひとりになった', 'was the last one standing') : tr(`${rank}位だった`, `finished #${rank}`)
+      $('#bX').href = 'https://x.com/intent/post?text=' + encodeURIComponent(tr(`WRECK ISLE で${rk}`, `WRECK ISLE: ${rk}`) + ' #WRECKISLE') + '&url=' + encodeURIComponent(url) }
     r.classList.add('show'); { const h = $('#hud'); if (h) h.style.visibility = 'hidden' }
   }
 }

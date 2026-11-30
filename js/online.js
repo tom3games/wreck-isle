@@ -2,10 +2,10 @@
 // 主は 20回/秒で状態を配り、参加者は入力と操作（投げる・拾う・乗る）を送る。
 // 参加者の自分の動きは先読みで動かし、主の答えとのずれを少しずつ詰める。
 import * as THREE from 'three'
-import { moveBody } from './collide.js?v=mwuunvpu'
-import { bombMesh, mineLook, TYPES } from './bombs.js?v=mwuunvpu'
-import { Bot } from './bots.js?v=mwuunvpu'
-import { AIR_CODE, AIR_MODE } from './drop.js?v=mwuunvpu'
+import { moveBody } from './collide.js?v=x1'
+import { bombMesh, mineLook, TYPES } from './bombs.js?v=x1'
+import { Bot } from './bots.js?v=x1'
+import { AIR_CODE, AIR_MODE } from './drop.js?v=x1'
 
 const $ = s => document.querySelector(s)
 const r2 = v => Math.round(v * 100) / 100
