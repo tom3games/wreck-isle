@@ -83,6 +83,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 
 #result{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(8,10,12,.5);opacity:0;pointer-events:none;transition:opacity .4s;z-index:30}
 #result.show{opacity:1;pointer-events:auto}
+#result:not(.show) *{pointer-events:none!important}
 #result .card{text-align:center;padding:0 24px}
 #result .rank{font-family:"Barlow Condensed","Zen Kaku Gothic New",sans-serif;font-weight:800;font-size:clamp(56px,11vw,120px);line-height:1;text-shadow:0 4px 24px rgba(0,0,0,.5)}
 #result .sub{margin-top:14px;font-size:17px;font-weight:700}
